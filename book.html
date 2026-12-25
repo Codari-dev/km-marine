@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a time | K.M. Marine Detailing</title>
+<meta name="description" content="Pick what needs work, what it needs and a day that suits you. K.M. Marine Detailing confirms by text.">
+<link rel="preload" href="fonts/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<!--h-->
+<meta name="theme-color" content="#0c1a33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K.M. Marine Detailing">
+<meta property="og:title" content="Book a time | K.M. Marine Detailing">
+<meta property="og:description" content="Pick what needs work, what it needs and a day that suits you. K.M. Marine Detailing confirms by text.">
+<meta property="og:image" content="assets/hero3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!--/h-->
+<link rel="stylesheet" href="site.css">
+<style>
+.book{min-height:100vh;padding:clamp(6.5rem,12vw,9rem) var(--pad) clamp(3rem,6vw,5rem);background:var(--paper);color:var(--ink)}
+.book h1{font-size:clamp(2.4rem,6vw,4.6rem);margin:0 0 .2em}
+.prog{display:flex;gap:.4rem;margin:1.4rem 0 .6rem;max-width:26rem}
+.prog i{flex:1;height:6px;border-radius:3px;background:oklch(0.2 0.055 250 / .18)}
+.prog i.on{background:var(--ink)}
+.stepno{font-weight:600;margin:0 0 clamp(1.2rem,3vw,2rem)}
+.step[hidden]{display:none}
+.step h2{font-family:var(--display);font-weight:600;letter-spacing:-.03em;font-size:clamp(1.7rem,3.6vw,2.8rem);margin:0 0 .7em;line-height:1}
+.step:focus{outline:none}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.5rem,1vw,.9rem)}
+.pick label{position:relative;display:block;aspect-ratio:4/5;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--ink);color:var(--paper)}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pick label:hover img{transform:scale(1.06)}
+.pick label::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,oklch(0.16 0.04 250 / .9))}
+.pick span{position:absolute;z-index:1;left:.9rem;right:.9rem;bottom:.8rem;font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1.8vw,1.6rem);letter-spacing:-.02em;line-height:1.05}
+.pick input,.chips input,.days input{position:absolute;opacity:0;pointer-events:none}
+.pick label:has(input:checked){outline:5px solid var(--ink);outline-offset:-5px;box-shadow:inset 0 0 0 9px var(--paper)}
+.pick label:has(input:checked)::before,.days label:has(input:checked)::before{content:"\2713";position:absolute;z-index:2;top:.7rem;right:.7rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.pick label:has(input:focus-visible),.chips label:has(input:focus-visible),.days label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem .7rem;max-width:52rem}
+.chips label{position:relative;cursor:pointer;border:2px solid var(--ink);border-radius:999px;padding:.85rem 1.3rem;font-weight:600;font-size:clamp(1.05rem,1.5vw,1.25rem)}
+.chips label:has(input:checked){background:var(--ink);color:var(--paper)}
+.chips label:has(input:checked)::before{content:"\2713\00a0"}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem;max-width:52rem;margin-bottom:1.6rem}
+.days label{position:relative;cursor:pointer;border:2px solid oklch(0.2 0.055 250 / .4);border-radius:10px;padding:.8rem .3rem;text-align:center;display:grid;gap:.15rem}
+.days label b{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spacing:-.03em;line-height:1}
+.days label small{font-size:.85rem;font-weight:600}
+.days label:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.days label:has(input:checked)::before{top:-.6rem;right:-.5rem;width:1.5rem;height:1.5rem;font-size:.85rem;border:2px solid var(--ink)}
+.who{display:grid;gap:1.1rem;max-width:30rem}
+.nav{display:flex;gap:.8rem;align-items:center;margin-top:clamp(1.5rem,3vw,2.4rem);flex-wrap:wrap}
+.nav button{font-family:inherit;cursor:pointer}
+.nav [hidden]{display:none}
+.nav .cta{border:0;background:var(--blue)}
+.nav .cta:hover{background:var(--ink)}
+.nav .ghost{background:none}
+.need{font-weight:600;margin:1rem 0 0;color:oklch(0.45 0.19 28)}
+.need::before{content:"! ";font-weight:800}
+.sum{margin:0 0 1.4rem;padding:1.1rem 1.2rem;border:2px solid var(--ink);border-radius:10px;max-width:34rem;font-size:1.1rem;line-height:1.6;white-space:pre-line}
+.fine{max-width:34rem;line-height:1.5;margin:1rem 0 0}
+.after{max-width:34rem;margin-top:1.6rem;padding-top:1.4rem;border-top:2px solid var(--ink)}
+.after[hidden],.mine[hidden],.keep[hidden]{display:none}
+.after h3,.mine h2,.keep h2{font-family:var(--display);font-weight:600;letter-spacing:-.03em;font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .5em;line-height:1.05}
+.after p{margin:0 0 1rem;line-height:1.5}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.btn2{font:inherit;font-weight:600;cursor:pointer;background:none;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:.75rem 1.2rem}
+.btn2:hover{background:var(--ink);color:var(--paper)}
+.mine,.keep{max-width:40rem;margin-top:clamp(2.5rem,6vw,4rem);padding-top:1.6rem;border-top:2px solid oklch(0.2 0.055 250 / .25)}
+.mine ul{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.6rem}
+.mine li{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid oklch(0.2 0.055 250 / .4);border-radius:10px;padding:.8rem 1rem}
+.mine li b{display:block;font-size:1.1rem}
+.mine li small{font-size:.95rem}
+.keep p{margin:0 0 1rem;line-height:1.5}
+@media (max-width:760px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.pick label{aspect-ratio:1}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.pick img{transition:none}.pick label:hover img{transform:none}}
+</style>
+</head>
+<body id="top" class="inner">
+<header id="bar">
+  <a class="logo" href="index.html" aria-label="K.M. Marine Detailing, home"><img src="assets/logo.webp" alt="K.M. Marine Detailing LLC, pressure and soft washing" width="2000" height="1245"></a>
+  <nav aria-label="Main">
+    <a class="l" href="boats.html">Boats</a>
+    <a class="l" href="fleet.html">Trucks and fleet</a>
+    <a class="l" href="property.html">Property</a>
+    <a class="l" href="gallery.html">Gallery</a>
+    <a class="l" href="about.html">About</a>
+    <a class="l" aria-current="page" href="book.html">Book</a>
+    <a class="tel" href="tel:+17273422977">(727) 342-2977</a>
+    <a class="cta" href="index.html#quote">Get your quote</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="boats.html">Boats</a>
+        <a href="fleet.html">Trucks and fleet</a>
+        <a href="property.html">Property</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="book.html" aria-current="page">Book a time</a>
+        <a href="index.html#quote">Get your quote</a>
+      </div>
+    </details>
+  </nav>
+</header>
+<main>
+<section class="book">
+  <h1>Book a time</h1>
+  <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <p class="stepno" id="stepno" role="status">Step 1 of 4</p>
+
+  <form id="bk" novalidate>
+    <div class="step" data-step="1" tabindex="-1">
+      <fieldset><legend><h2>What are we working on?</h2></legend>
+      <div class="pick">
+        <label><input type="radio" name="what" value="Boat"><img src="assets/hero3.jpg" alt=""><span>Boat</span></label>
+        <label><input type="radio" name="what" value="Car or truck"><img src="assets/car.jpg" alt=""><span>Car or truck</span></label>
+        <label><input type="radio" name="what" value="Semi truck"><img src="assets/truck.jpg" alt=""><span>Semi truck</span></label>
+        <label><input type="radio" name="what" value="RV"><img src="assets/rv.jpg" alt=""><span>RV</span></label>
+        <label><input type="radio" name="what" value="Industrial vehicle or equipment"><img src="assets/loader.jpg" alt=""><span>Equipment</span></label>
+        <label><input type="radio" name="what" value="Trailer"><img src="assets/trailer.jpg" alt=""><span>Trailer</span></label>
+        <label><input type="radio" name="what" value="Roof or house wash"><img src="assets/roof-half.jpg" alt=""><span>Roof or house</span></label>
+        <label><input type="radio" name="what" value="Driveway or pressure washing"><img src="assets/walk-line.jpg" alt=""><span>Driveway or concrete</span></label>
+      </div></fieldset>
+    </div>
+
+    <div class="step" data-step="2" tabindex="-1" hidden>
+      <fieldset><legend><h2>What does it need?</h2></legend>
+      <div class="chips" id="svc"></div></fieldset>
+    </div>
+
+    <div class="step" data-step="3" tabindex="-1" hidden>
+      <fieldset><legend><h2>Which day suits you?</h2></legend>
+      <div class="days" id="days"></div></fieldset>
+      <fieldset><legend class="stepno">Time of day</legend>
+      <div class="chips">
+        <label><input type="radio" name="time" value="Morning">Morning</label>
+        <label><input type="radio" name="time" value="Afternoon">Afternoon</label>
+        <label><input type="radio" name="time" value="Any time" checked>Any time</label>
+      </div></fieldset>
+    </div>
+
+    <div class="step" data-step="4" tabindex="-1" hidden>
+      <h2>Where is it, and who are you?</h2>
+      <div class="who">
+        <div class="f"><label for="b-where">Town, and where it is kept</label><input id="b-where" name="where" autocomplete="address-level2"><p class="hint">For example: Seminole, on a trailer in the driveway.</p></div>
+        <div class="f"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name"></div>
+      </div>
+    </div>
+
+    <div class="step" data-step="5" tabindex="-1" hidden>
+      <h2>Ready to send.</h2>
+      <p class="sum" id="sum"></p>
+      <a class="cta" id="send" href="sms:+17273422977">Text my request</a>
+      <button class="ghost" type="button" id="bcopy" style="margin-left:.6rem;background:none;font-family:inherit;cursor:pointer">Copy it instead</button>
+      <span id="bcopied" role="status"></span>
+      <p class="fine">Your phone opens a text with this written out. Add a photo or two before you send. This is a request: the time is set once we reply.</p>
+      <div class="after" id="after" hidden tabindex="-1">
+        <h3>Sent it?</h3>
+        <p>We reply by text to set the time. If Messages did not open, call or text (727) 342-2977.</p>
+        <div class="row"><button class="btn2" type="button" id="more">Book something else</button><button class="btn2" type="button" id="share">Send this to a friend</button><span id="shared" role="status"></span></div>
+      </div>
+    </div>
+
+    <p class="need" id="need" role="alert" hidden></p>
+    <div class="nav">
+      <button class="ghost" type="button" id="back" hidden>Back</button>
+      <button class="cta" type="button" id="next">Next</button>
+    </div>
+  </form>
+
+  <section class="mine" id="mine" hidden aria-labelledby="mine-h">
+    <h2 id="mine-h">Your requests</h2>
+    <ul id="reqs"></ul>
+    <p class="fine">Kept on this phone only. <button class="btn2" type="button" id="clr" style="padding:.4rem .9rem;margin-left:.4rem">Clear the list</button></p>
+  </section>
+
+  <section class="keep" id="keep" hidden aria-labelledby="keep-h">
+    <h2 id="keep-h">Keep this on your phone</h2>
+    <p id="keep-p">One tap to book next time. It opens like an app and works with no signal.</p>
+    <button class="cta" type="button" id="inst" style="border:0;font-family:inherit;cursor:pointer" hidden>Add to home screen</button>
+  </section>
+</section>
+</main>
+<nav id="dock" aria-label="Quick contact">
+  <a href="tel:+17273422977"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+  <a href="sms:+17273422977"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Text</a>
+  <a href="index.html#quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>Quote</a>
+</nav>
+<footer>
+  <img src="assets/logo.webp" alt="K.M. Marine Detailing LLC, pressure and soft washing" width="2000" height="1245" loading="lazy">
+  <address>
+    Seminole, Florida<br>
+    <a href="tel:+17273422977">(727) 342-2977</a><br>
+    <a href="mailto:kmmarinedetailingusa@gmail.com">kmmarinedetailingusa@gmail.com</a><br>
+    <a href="https://www.facebook.com/k.m.marinedetailing" rel="noopener">Facebook</a>
+  </address>
+<p class="pages"><a href="index.html">Home</a> <a href="boats.html">Boats</a> <a href="fleet.html">Trucks and fleet</a> <a href="property.html">Property</a> <a href="gallery.html">Gallery</a> <a href="about.html">About</a> <a href="book.html">Book a time</a></p>
+</footer>
+
+
+<script src="site.js" defer></script>
+<script>
+(() => {
+  const f = document.getElementById('bk'), steps = [...f.querySelectorAll('.step')], prog = [...document.querySelectorAll('.prog i')];
+  const next = document.getElementById('next'), back = document.getElementById('back'), need = document.getElementById('need'), stepno = document.getElementById('stepno');
+  const SVC = { boat: ['Wash', 'Weekly wash plan', 'Biweekly wash plan', 'Compound and wax', 'Vinyl cleaning', 'Full detail', 'Ceramic coating'],
+    vehicle: ['Wash', 'Wash and wax', 'Full detail'], property: ['Soft wash', 'Pressure wash', 'Both'] };
+  const kind = w => w === 'Boat' ? 'boat' : /Roof|Driveway/.test(w) ? 'property' : 'vehicle';
+  const val = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+  let at = 1;
+  // Next 14 days.
+  const days = document.getElementById('days'), d0 = new Date();
+  for (let i = 1; i <= 14; i++) { const d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i);
+    const long = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    days.insertAdjacentHTML('beforeend', `<label><input type="radio" name="day" value="${long}" aria-label="${long}"><small>${d.toLocaleDateString('en-US', { weekday: 'short' })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small></label>`); }
+  function fillSvc() { const list = [...SVC[kind(val('what'))], 'Not sure yet'], box = document.getElementById('svc'), keep = val('svc');
+    box.innerHTML = list.map(s => `<label><input type="radio" name="svc" value="${s}"${s === keep ? ' checked' : ''}>${s}</label>`).join(''); }
+  const missing = () => at === 1 && !val('what') ? 'Pick what needs work.' : at === 2 && !val('svc') ? 'Pick what it needs.' : at === 3 && !val('day') ? 'Pick a day.'
+    : at === 4 && !f.where.value.trim() ? 'Add the town and where it is kept.' : at === 4 && !f.name.value.trim() ? 'Add your name.' : '';
+  function show(n, focus = true) { at = n; need.hidden = true;
+    steps.forEach(s => s.hidden = +s.dataset.step !== n);
+    prog.forEach((p, i) => p.classList.toggle('on', i < Math.min(n, 4)));
+    stepno.textContent = n <= 4 ? `Step ${n} of 4` : 'Done';
+    back.hidden = n === 1; next.hidden = n === 5; next.textContent = n === 4 ? 'Review' : 'Next';
+    if (n === 2) fillSvc();
+    if (n === 5) { const body = `Booking request for K.M. Marine Detailing\n${val('what')}: ${val('svc')}\nDay: ${val('day')}, ${val('time').toLowerCase()}\nLocation: ${f.where.value.trim()}\nName: ${f.name.value.trim()}`;
+      document.getElementById('sum').textContent = body; document.getElementById('send').href = 'sms:+17273422977?&body=' + encodeURIComponent(body + '\nPhotos attached.'); }
+    if (focus) { steps[n - 1].focus({ preventScroll: true }); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }
+  next.addEventListener('click', () => { const m = missing(); if (m) { need.textContent = m; need.hidden = false; return; } show(at + 1); });
+  back.addEventListener('click', () => show(at - 1));
+  f.addEventListener('submit', e => { e.preventDefault(); next.click(); });
+  f.addEventListener('change', e => { need.hidden = true; if (e.target.name === 'what' || e.target.name === 'svc') setTimeout(() => show(at + 1), 250); });
+  document.getElementById('bcopy').addEventListener('click', async () => { const out = document.getElementById('bcopied');
+    try { await navigator.clipboard.writeText(document.getElementById('sum').textContent); out.textContent = ' Copied.'; } catch { out.textContent = ' Select the text above and copy it.'; } });
+  // Remembered on this phone: who you are, and what you asked for before.
+  const get = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const me = get('km-me'); if (me) { f.where.value = me.where || ''; f.name.value = me.name || ''; }
+  const mine = document.getElementById('mine'), reqs = document.getElementById('reqs'), after = document.getElementById('after');
+  function listReqs() { const all = get('km-req') || []; mine.hidden = !all.length; reqs.textContent = '';
+    all.forEach((q, i) => { const li = document.createElement('li'), d = document.createElement('div'), b = document.createElement('b'), sm = document.createElement('small'), go = document.createElement('button');
+      b.textContent = `${q.what}: ${q.svc}`; sm.textContent = `Asked for ${q.day}`; go.className = 'btn2'; go.type = 'button'; go.textContent = 'Book again'; go.dataset.i = i;
+      d.append(b, sm); li.append(d, go); reqs.append(li); }); }
+  listReqs();
+  reqs.addEventListener('click', e => { const q = (get('km-req') || [])[e.target.dataset.i]; if (!q) return;
+    const r = [...f.what].find(i => i.value === q.what); if (!r) return; r.checked = true; fillSvc();
+    const s = [...f.querySelectorAll('input[name="svc"]')].find(i => i.value === q.svc); if (s) s.checked = true;
+    after.hidden = true; show(3); });
+  document.getElementById('clr').addEventListener('click', () => { try { localStorage.removeItem('km-req'); } catch {} listReqs(); });
+  document.getElementById('send').addEventListener('click', () => {
+    put('km-me', { where: f.where.value.trim(), name: f.name.value.trim() });
+    const q = { what: val('what'), svc: val('svc'), day: val('day') }, all = (get('km-req') || []).filter(o => !(o.what === q.what && o.svc === q.svc && o.day === q.day));
+    put('km-req', [q, ...all].slice(0, 6)); listReqs(); after.hidden = false; });
+  document.getElementById('more').addEventListener('click', () => { f.querySelectorAll('input[name="what"],input[name="svc"],input[name="day"]').forEach(i => i.checked = false); after.hidden = true; show(1); });
+  document.getElementById('share').addEventListener('click', async () => { const out = document.getElementById('shared'), url = new URL('book.html', location.href).href;
+    const data = { title: 'K.M. Marine Detailing', text: 'Mobile detailing and washing in Pinellas County. Book here:', url };
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(`${data.text} ${url}`); out.textContent = 'Link copied.'; } } catch (e) { if (e.name !== 'AbortError') out.textContent = 'Could not share from this browser.'; } });
+  // Add to home screen: the button where the browser offers it, written steps on iPhone.
+  const keep = document.getElementById('keep'), inst = document.getElementById('inst'), alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let offer;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; keep.hidden = false; inst.hidden = false; });
+  inst.addEventListener('click', async () => { if (!offer) return; offer.prompt(); await offer.userChoice; offer = null; keep.hidden = true; });
+  addEventListener('appinstalled', () => { keep.hidden = true; });
+  if (!alone && /iPhone|iPad|iPod/.test(navigator.userAgent)) { keep.hidden = false; document.getElementById('keep-p').textContent = 'One tap to book next time. In Safari, tap Share, then Add to Home Screen.'; }
+  const pre = new URLSearchParams(location.search).get('what'), r = pre && [...f.what].find(i => i.value === pre);
+  if (r) { r.checked = true; show(2, false); }
+})();
+</script>
+</body>
+</html>
